@@ -24,6 +24,12 @@
         @Autowired
         private PasswordEncoder passwordEncoder;
 
+        @Autowired
+        private com.pawcare.repository.ReviewRepository reviewRepository;
+
+        @Autowired
+        private com.pawcare.repository.BookingRepository bookingRepository;
+
         @GetMapping("/all")
         public Object getAllProvider(Model model) {
             model.addAttribute("providerList", service.getAllProvider());
@@ -54,7 +60,7 @@
         @PostMapping("/new")
         public String addNewProvider(@ModelAttribute Provider provider) {
             if (provider.getRole() == null || provider.getRole().trim().isEmpty()) {
-                provider.setRole("ROLE_PROVIDER");
+                provider.setRole("PROVIDER");
             }
             provider.setPassword(passwordEncoder.encode(provider.getPassword()));
             service.save(provider);
@@ -101,6 +107,40 @@
         }
 
 
+
+        @GetMapping("/statistics")
+        public String showStatistics(Model model) {
+            Provider provider = currentProvider();
+            List<com.pawcare.entity.Review> reviews =
+                    reviewRepository.findByService_Provider_ProviderID(provider.getProviderID());
+
+            double avgRating = reviews.stream()
+                    .mapToInt(com.pawcare.entity.Review::getRating)
+                    .average()
+                    .orElse(0.0);
+
+            model.addAttribute("provider", provider);
+            model.addAttribute("serviceCount", provider.getServices().size());
+            model.addAttribute("reviewCount", reviews.size());
+            model.addAttribute("avgRating", String.format("%.1f", avgRating));
+            model.addAttribute("appointmentCount",
+                    bookingRepository.findByService_Provider_ProviderID(provider.getProviderID()).size());
+            return "provider-statistics";
+        }
+
+        @GetMapping("/reviews")
+        public String showReviews(Model model) {
+            Provider provider = currentProvider();
+            model.addAttribute("provider", provider);
+            model.addAttribute("reviews",
+                    reviewRepository.findByService_Provider_ProviderID(provider.getProviderID()));
+            return "provider-reviews";
+        }
+
+        private Provider currentProvider() {
+            String username = SecurityContextHolder.getContext().getAuthentication().getName();
+            return service.getProviderByUsername(username);
+        }
 
 //        @GetMapping("/provider/statistics/{id}")
 //        public String showStatistics(@PathVariable Integer providerID, Model model) {

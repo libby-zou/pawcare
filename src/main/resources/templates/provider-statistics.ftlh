@@ -201,14 +201,15 @@
 </header>
 
 <nav>
-    <ul>
-        <li><a href="/home">Home</a></li>
-        <li><a href="/service/all">Services</a></li>
-        <li><a href="/provider/update/${provider.providerID}">Settings</a></li>
-        <li><a href="/provider/statistics">Statistics</a></li>
-        <li><a href="/provider/${provider.providerID}/services">My Services</a></li>
-        <li><a href="/logout">Logout</a></li>
-    </ul>
+        <ul>
+            <li><a href="/home">Home</a></li>
+            <li><a href="/service/all">Services</a></li>
+            <li><a href="/provider/${provider.providerID}">View Profile</a></li>
+            <li><a href="/provider/statistics">Statistics</a></li>
+            <li><a href="/provider/reviews">Reviews</a></li>
+            <li><a href="/provider/${provider.providerID}/services">My Services</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
 </nav>
 
 <div class="content">
@@ -221,18 +222,15 @@
         </div>
         <div class="stat-box">
             <h3>Total Reviews</h3>
-            <p>20</p>
-<!--            ${provider.reviews?size}-->
+            <p>${reviewCount}</p>
         </div>
         <div class="stat-box">
             <h3>Average Rating</h3>
-            <p>3.5</p>
-<!--            ${provider.statistics.averageRating?string("0.0")}-->
+            <p>${avgRating}</p>
         </div>
         <div class="stat-box">
             <h3>Total Appointments</h3>
-            <p>3</p>
-<!--            ${provider.statistics.totalAppointments}-->
+            <p>${appointmentCount}</p>
         </div>
     </div>
 

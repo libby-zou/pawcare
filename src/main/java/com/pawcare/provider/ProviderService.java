@@ -41,7 +41,10 @@ public class ProviderService {
         existing.setBio(provider.getBio());
         existing.setEmail(provider.getEmail());
         existing.setUsername(provider.getUsername());
-        existing.setPassword(provider.getPassword());
+        String newPassword = provider.getPassword();
+        if (newPassword != null && !newPassword.isBlank() && !newPassword.equals(existing.getPassword())) {
+            existing.setPassword(passwordEncoder.encode(newPassword));
+        }
 
         ProviderRepository.save(existing);
     }

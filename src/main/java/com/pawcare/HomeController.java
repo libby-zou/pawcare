@@ -15,6 +15,12 @@ public class HomeController {
         return "home";
     }
 
+
+    @GetMapping("/login")
+    public String loginPage() {
+        return "customer-login";
+    }
+
     @GetMapping("/newUsers")
         public String showSignup(){
         return "user-signup";
