@@ -1,34 +1,41 @@
+<#-- customer-login.ftlh -->
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - PawCare</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="/css/all.css">
 </head>
 <body>
 
 <header>
     <h1>Login</h1>
+    <img src="/image/logocare.svg" alt="paw logo" width="100" height="100">
 </header>
 
 <nav>
     <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="/customers/index">Home</a></li>
+        <li><a href="/service/all">Services</a></li>
+        <li><a href="/customers/register">Sign Up</a></li>
     </ul>
 </nav>
 
 <section class="login">
     <h2>Login</h2>
-    <form action="customer-dashboard.ftlh" method="POST">
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
+    <#if (RequestParameters.error)??>
+        <p style="color:#b3261e">Wrong username or password, or your account has been banned.</p>
+    </#if>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
-
-        <button type="submit" class="btn">Login</button>
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <button type="submit">Login</button>
     </form>
+    <p><a href="/admin/login">Admin login</a></p>
+
 </section>
+
+</body>
+</html>
+

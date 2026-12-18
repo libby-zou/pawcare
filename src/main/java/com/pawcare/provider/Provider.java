@@ -34,6 +34,18 @@ public class Provider{
     @Column(name = "role")  // Renamed to 'role' instead of 'PROVIDER'
     private String role;
 
+    @Column(nullable = false)
+    @org.hibernate.annotations.ColumnDefault("false")
+    private boolean banned;
+
+    @org.hibernate.annotations.CreationTimestamp
+    @Column(updatable = false)
+    private java.time.LocalDateTime createdAt;
+
+    public boolean isBanned() { return banned; }
+    public void setBanned(boolean banned) { this.banned = banned; }
+    public java.time.LocalDateTime getCreatedAt() { return createdAt; }
+
     //relationships
     @OneToMany(mappedBy = "provider", cascade = CascadeType.ALL)
     private List<Reviews> reviews;

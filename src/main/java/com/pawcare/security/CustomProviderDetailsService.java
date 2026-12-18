@@ -19,6 +19,11 @@ public class CustomProviderDetailsService implements UserDetailsService {
     private ProviderRepository repo;
 
 
+    private static String toAuthority(String role) {
+        String r = (role == null || role.isBlank()) ? "PROVIDER" : role.trim();
+        return r.startsWith("ROLE_") ? r : "ROLE_" + r;
+    }
+
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Provider provider = repo.findByUsername(username)
@@ -26,12 +31,14 @@ public class CustomProviderDetailsService implements UserDetailsService {
 
 
         ArrayList<SimpleGrantedAuthority> authList = new ArrayList<>();
-        authList.add(new SimpleGrantedAuthority(provider.getRole()));
+        authList.add(new SimpleGrantedAuthority(toAuthority(provider.getRole())));
 
 
         return new org.springframework.security.core.userdetails.User(
                 provider.getUsername(),
                 provider.getPassword(),
+                !provider.isBanned(),   // banned providers cannot sign in
+                true, true, true,
                 authList
         );
     }

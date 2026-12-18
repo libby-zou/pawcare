@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/all.css">
   <title>Signup</title>
 </head>
 <body>
 <header>
-  <h1>PawCare</h1>
-  <img src="image/paw_logo_main.svg" alt="paw logo" width="100" height="100">
+  <h1>Signup</h1>
+  <img src="/image/logocare.svg" alt="paw logo" width="100" height="100">
 </header>
 
 <nav>
   <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="services.ftlh">Services</a></li>
-    <li><a href="EditCusProfile.html">Profile</a></li>
-    <li><a href="ProvHome.html">Provider</a></li>
-    <li><a href="customer-login.ftlh">Login</a></li>
+    <li><a href="/customers/index">Home</a></li>
+    <li><a href="/service/all">Services</a></li>
+    <li><a href="/customers/profile/{id}">Profile</a></li>
+    <li><a href="/provider/createForm">Provider</a></li>
+    <li><a href="/login">Login</a></li>
   </ul>
 </nav>
 
 <section class="signup-form">
   <h2>Create Your Account</h2>
-  <form action="/customers/register" method="POST">
-    <label for="full-name">Full Name:</label>
-    <input type="text" id="full-name" name="full-name" required>
+  <form id="customer-signup" action="/customers/register" method="POST">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
 
     <label for="email">Email:</label>
     <input type="email" id="email" name="email" required>
