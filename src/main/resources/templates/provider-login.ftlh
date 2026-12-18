@@ -212,7 +212,7 @@
 
 <div class="container" style="max-width: 500px; margin: 0 auto; padding: 40px;">
     <div class="login-box">
-        <form action="/provider/home" method="post">
+        <form action="/login" method="post">
             <h2>Login as Provider</h2>
 
             <input type="text" name="username" placeholder="Username" required />
@@ -221,9 +221,10 @@
             <button type="submit">Log In</button>
 
             <p class="alt-login">
-                Not a provider? <a href="/customer/login">Log in as Customer</a>
+                Not a provider? <a href="/login">Log in as Customer</a>
             </p>
         </form>
+        <p style="text-align:center"><a href="/admin/login">Admin login</a></p>
     </div>
 
 

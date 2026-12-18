@@ -175,8 +175,9 @@
     <ul>
         <li><a href="/home">Home</a></li>
         <li><a href="/service/all">Services</a></li>
-        <li><a href="/provider/update/${provider.providerID}">Settings</a></li>
+        <li><a href="/provider/${provider.providerID}">View Profile</a></li>
         <li><a href="/provider/statistics">Statistics</a></li>
+            <li><a href="/provider/reviews">Reviews</a></li>
         <li><a href="/provider/${provider.providerID}/services">My Services</a></li>
         <li><a href="/logout">Logout</a></li>
     </ul>
@@ -194,9 +195,7 @@
 
         <p><strong>Email:</strong> ${provider.email}</p>
         <input type="text" id="email" name="email" placeholder="Email" value="${provider.email}" />
-
-        <p><strong>Password:</strong> ${provider.password}</p>
-        <input type="text" id="password" name="password" placeholder="Password" value="${provider.password}" />
+        <input type="text" id="password" name="password" placeholder="New password (leave blank to keep current)" value="" />
 
         <p><strong>Bio:</strong> ${provider.bio}</p>
         <input type="text" id="bio" name="bio" placeholder="Bio" value="${provider.bio}" />
